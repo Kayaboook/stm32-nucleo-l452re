@@ -11,6 +11,8 @@ Resumo, por palavras nossas, dos trabalhos práticos 2, 3 e 4 de Sistemas Embebi
 
 ## Trabalho 3: GPIO, UART e biblioteca HAL
 
+Enunciado original: [TP3.pdf](enunciados/TP3.pdf)
+
 1. Estudar a folha de dados do microcontrolador: portos, barramentos e mapa de memória.
 2. Analisar cinco funções da biblioteca HAL, de GPIO e de UART.
 3. Enviar números, caracteres e texto do microcontrolador para o computador, pela porta série.
@@ -19,9 +21,13 @@ Resumo, por palavras nossas, dos trabalhos práticos 2, 3 e 4 de Sistemas Embebi
 
 ## Trabalho 4: DAC, ADC e temporizadores
 
+Enunciado original: [TP4.pdf](enunciados/TP4.pdf)
+
 1. Gerar uma onda em dente de serra e uma sinusoidal com o DAC, escolhidas pelo botão azul.
 2. Aumentar e diminuir o brilho de um LED com o DAC.
 3. Ler a temperatura ambiente com um sensor LM335 e o ADC.
 4. Controlar o brilho de um LED com um potenciómetro.
 5. Gerar um sinal PWM com um temporizador e observá-lo no osciloscópio.
 6. Aumentar e diminuir o brilho de um LED com PWM.
+
+Os enunciados são da autoria do docente Daniel Belo e estão aqui com a sua autorização.
