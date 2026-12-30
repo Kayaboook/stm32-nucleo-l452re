@@ -6,15 +6,17 @@ O que era pedido em cada trabalho está em [docs/enunciado.md](docs/enunciado.md
 
 ## Programas
 
-| Pasta | O que faz |
-|---|---|
-| `01-piscar-led` | Pisca o LED da placa (PB13), 500 ms ligado e 500 ms desligado. |
-| `02-dois-flashes` | Dois flashes de 200 ms, uma pausa, e repete a cada segundo. |
-| `03-botao` | Usa a entrada do botão B1 (PC13) para decidir se o LED pisca depressa. |
-| `04-interruptores` | Três LEDs externos, cada um com o seu interruptor. Um quarto interruptor faz piscar os três em conjunto. |
-| `05-menu-uart` | Menu por porta série que controla LEDs, DAC, ADC e PWM. |
+| Trabalho | Pasta | O que faz |
+|---|---|---|
+| TP2 | [`01-piscar-led`](01-piscar-led) | Pisca o LED da placa (PB13), 500 ms ligado e 500 ms desligado. |
+| TP2 | [`02-dois-flashes`](02-dois-flashes) | Dois flashes de 200 ms, uma pausa, e repete a cada segundo. |
+| TP2 | [`03-botao`](03-botao) | Usa a entrada do botão B1 (PC13) para decidir se o LED pisca depressa. |
+| TP2 | [`04-interruptores`](04-interruptores) | Três LEDs externos, cada um com o seu interruptor. Um quarto interruptor faz piscar os três em conjunto. |
+| **TP3 e TP4** | [`05-menu-uart`](05-menu-uart) | Menu por porta série que controla LEDs, DAC, ADC e PWM. |
 
-## O menu por porta série
+## O menu por porta série (TP3 e TP4)
+
+O TP4 continua o projeto do TP3, por isso os dois estão no mesmo programa. Os comandos `0` a `4` são do TP3. Os comandos `5` a `8` e `g` são do TP4.
 
 Liga a placa por USB e abre um terminal série a **115200 bps, 8N1**.
 
