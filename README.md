@@ -2,6 +2,8 @@
 
 Cinco programas em C para a placa NUCLEO-L452RE-P (STM32L452RET6P), do primeiro LED a piscar até um menu de comandos por porta série com DAC, ADC e PWM. Feitos com STM32CubeIDE e a biblioteca HAL.
 
+O que era pedido em cada trabalho está em [docs/enunciado.md](docs/enunciado.md).
+
 ## Programas
 
 | Pasta | O que faz |
@@ -41,6 +43,34 @@ Os comandos `5`, `7`, `8` e `g` correm em ciclo contínuo. Para voltar ao menu, 
 | PC0 | Entrada do ADC1 (LM335 ou potenciómetro) |
 | PA1 | PWM do TIM2, canal 2 |
 | PC13 | Botão azul |
+
+## Como foi feito
+
+**1. Entradas e saídas (01 a 04).** Começámos pelo LED da placa e por tempos fixos com `HAL_Delay`. Depois juntámos o botão e, por fim, três LEDs externos com resistências de 560 Ω e quatro interruptores. Durante os testes seguimos as variáveis na janela *Expressions* do STM32CubeIDE.
+
+![Ligações dos LEDs e dos interruptores](imagens/ligacoes-interruptores.png)
+
+**2. Falar com o computador (05).** As funções `WRITE_UART` e `READ_UART` enviam e recebem texto pela USART2. A leitura é feita caracter a caracter até ao fim da linha, sem ultrapassar o tamanho do buffer. O primeiro caracter recebido escolhe o comando do menu.
+
+**3. Gerar sinais com o DAC.** A função `WRITE_DAC` recebe um valor entre 0 e 1 e converte-o para a escala de 12 bits (0 a 4095), ou seja, de 0 V a cerca de 3,3 V no pino PA4.
+
+| Sinusoidal, 4 Hz | Dente de serra, 50 Hz |
+|---|---|
+| ![Onda sinusoidal no osciloscópio](imagens/onda-sinusoidal.png) | ![Onda em dente de serra no osciloscópio](imagens/onda-dente-de-serra.png) |
+
+Os degraus da onda em dente de serra vêm dos 10 passos usados em cada período.
+
+**4. Ler sensores com o ADC.** O LM335 dá 10 mV por kelvin, por isso a leitura passa de milivolts para kelvin e depois para graus Celsius. O mesmo canal serve para o potenciómetro, trocando apenas o cabo.
+
+**5. PWM com o TIM2.** Mudámos a largura do impulso e medimos o resultado no osciloscópio.
+
+| 3% | 58% | 92% |
+|---|---|---|
+| ![PWM a 3%](imagens/pwm-3.png) | ![PWM a 58%](imagens/pwm-58.png) | ![PWM a 92%](imagens/pwm-92.png) |
+
+## O que melhorar
+
+Os comandos em ciclo contínuo bloqueiam o menu. O próximo passo é usar interrupções na UART, para se poder sair de um modo sem fazer reset.
 
 ## Como compilar
 
