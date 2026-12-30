@@ -4,6 +4,8 @@ Resumo, por palavras nossas, dos trabalhos práticos 2, 3 e 4 de Sistemas Embebi
 
 ## Trabalho 2: primeiros passos com a placa
 
+Enunciado original: [TP2.pdf](enunciados/TP2.pdf)
+
 1. Piscar o LED da placa, 500 ms ligado e 500 ms desligado.
 2. Mudar a sequência para dois flashes seguidos.
 3. Ler o botão da placa e usá-lo para mudar o ritmo do LED.
